@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>My To-Do List</h1>
+
+        <form action="{{ url_for('add_task') }}" method="post">
+            <input type="text" name="task" placeholder="Enter new task" required>
+            <button type="submit">Add Task</button>
+        </form>
+
+        {% if tasks %}
+        <ul>
+            {% for task in tasks %}
+            <li class="task">
+                <input type="checkbox" onclick="toggleComplete(this)">
+                <label>{{ task }}</label>
+                <a href="{{ url_for('delete_task', task_id=loop.index0) }}" class="delete-btn">❌</a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty">No tasks yet. Add one above!</p>
+        {% endif %}
+    </div>
+
+    <script>
+        function toggleComplete(checkbox) {
+            const label = checkbox.nextElementSibling;
+            label.classList.toggle('completed', checkbox.checked);
+        }
+    </script>
+</body>
+</html>
